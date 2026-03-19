@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>PartnerIQ</title>
+
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow-x:hidden;
+background:#fff;
+}
+
+/* HEADER */
+
+.header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:25px 8%;
+background:rgba(255,255,255,0.95);
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:100;
+}
+
+.logo{
+font-size:24px;
+color:#3e2c23;
+text-decoration:none;
+font-weight:600;
+}
+
+.navbar a{
+font-size:17px;
+color:#3e2c23;
+text-decoration:none;
+font-weight:500;
+margin:0 20px;
+transition:.3s;
+}
+
+.navbar a:hover{
+color:#8B5E3C;
+}
+
+/* HERO SECTION */
+
+.hero{
+height:100vh;
+background-image:url("https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+padding:120px 8% 0;
+}
+
+.hero-content{
+max-width:650px;
+}
+
+.hero-content h1{
+font-size:50px;
+line-height:1.2;
+margin-bottom:20px;
+color:#2f1f17;
+}
+
+.hero-content h3{
+font-size:18px;
+margin-bottom:20px;
+color:#4b3a32;
+}
+
+.hero-content p{
+font-size:16px;
+line-height:1.7;
+color:#4b3a32;
+}
+
+/* ABOUT SECTION */
+
+.about{
+padding:120px 8%;
+background:#f5efe9;
+}
+
+.about-container{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.about-text{
+flex:1;
+min-width:300px;
+}
+
+.about-text h2{
+font-size:38px;
+margin-bottom:20px;
+color:#2f1f17;
+}
+
+.about-text p{
+font-size:16px;
+line-height:1.8;
+color:#444;
+margin-bottom:20px;
+}
+
+.about-img{
+flex:1;
+min-width:300px;
+}
+
+.about-img img{
+width:100%;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* BUTTON */
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 32px;
+background:#8B5E3C;
+border:2px solid #8B5E3C;
+border-radius:8px;
+font-size:16px;
+color:#fff;
+text-decoration:none;
+font-weight:600;
+transition:.4s;
+}
+
+.btn:hover{
+background:transparent;
+color:#8B5E3C;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+<a href="#" class="logo">
+PartnerIQ — Strategic Business Compatibility Engine
+</a>
+
+<nav class="navbar">
+<a href="#">Home</a>
+<a href="#about">About</a>
+</nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Find Your Perfect Business Partner Before the Handshake</h1>
+
+<h3>Where Vision Meets Vision — And Deals Are Built to Last</h3>
+
+<p>
+PartnerIQ analyzes vision, communication style, decision-making patterns,
+and risk appetite to evaluate compatibility between potential partners.
+Make confident partnership decisions before signing a contract.
+</p>
+
+</div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+<div class="about-container">
+
+<div class="about-text">
+
+<h2>About PartnerIQ</h2>
+
+<p>
+PartnerIQ is a strategic decision-support platform designed to evaluate
+compatibility between potential business partners before agreements are made.
+The system analyzes leadership styles, financial expectations, communication
+behavior, and long-term vision to generate a compatibility score.
+</p>
+
+<p>
+This helps entrepreneurs and investors build partnerships that are aligned,
+sustainable, and capable of long-term success.
+</p>
+
+<a href="/partner-a/" class="btn">
+Start Compatibility Check - First Partner May Fill
+</a>
+
+</div>
+
+<div class="about-img">
+
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+
+</div>
+
+</div>
+
+</section>
+
+</body>
+
+</html>

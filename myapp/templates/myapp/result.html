@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Compatibility Result</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+    font-family: Arial;
+    text-align:center;
+    padding:40px;
+    background: linear-gradient(135deg,#89f7fe,#66a6ff);
+}
+
+.container{
+    background:white;
+    width:500px;
+    margin:auto;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+}
+
+canvas{
+    margin-top:20px;
+}
+
+.result-box{
+    margin-top:20px;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Business Compatibility Result</h1>
+
+<h2>{{ compatibility_percentage }}% Compatible</h2>
+
+<div class="result-box">
+
+<p><b>Compatibility Classification:</b> {{ recommendation }}</p>
+
+<p><b>Risk Prediction:</b> {{ risk_level }}</p>
+
+<p><b>Failure Probability:</b> {{ risk_probability }}%</p>
+
+</div>
+
+<canvas id="compatibilityChart" width="300" height="300"></canvas>
+
+</div>
+
+<script>
+
+var percentage = parseInt("{{ compatibility_percentage }}");
+
+var ctx = document.getElementById('compatibilityChart').getContext('2d');
+
+new Chart(ctx, {
+
+    type: 'doughnut',
+
+    data: {
+        labels: ['Compatibility','Remaining'],
+        datasets: [{
+            data: [percentage, 100-percentage],
+            backgroundColor: ['#4CAF50','#E0E0E0']
+        }]
+    },
+
+    options: {
+        responsive: false,
+        plugins:{
+            legend:{
+                position:'bottom'
+            }
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>

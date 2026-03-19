@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Strategic Decision & Compatibility Insights</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Professional Business Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    font-family:'Inter', sans-serif;
+    margin:0;
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#f5e6d8,#fdf8f3);
+}
+
+/* Main container */
+
+.container{
+    max-width:1200px;
+    width:100%;
+    margin:auto;
+    padding:40px;
+}
+
+/* Main Title */
+
+h1{
+    text-align:center;
+    color:#3e2c23;
+    margin-bottom:40px;
+    font-weight:600;
+    letter-spacing:-0.5px;
+}
+
+/* Dashboard Grid */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+/* Card Design */
+
+.card{
+    background:#fffaf3;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+/* Card Titles */
+
+.card h3{
+    font-weight:600;
+    color:#3e2c23;
+    margin-bottom:10px;
+}
+
+/* Percentage Numbers */
+
+.card h2{
+    font-weight:700;
+    font-size:32px;
+}
+
+/* Paragraph */
+
+p{
+    font-size:14px;
+    color:#5c4638;
+}
+
+/* Card border colors */
+
+.compatibility{border-top:6px solid #8B5E3C;}
+.risk{border-top:6px solid #b85c38;}
+.dimension{border-top:6px solid #c28a5c;}
+.suggestions{border-top:6px solid #6f472e;}
+.gaps{border-top:6px solid #a47148;}
+.distribution{border-top:6px solid #8B5E3C;}
+
+.question{
+    border-top:6px solid #5e3b28;
+    grid-column:span 3;
+}
+
+/* Charts */
+
+canvas{
+    margin-top:15px;
+    max-width:300px;
+    margin:auto;
+}
+
+#questionChart{
+    max-width:750px;
+}
+
+/* Lists */
+
+ul{
+    list-style:none;
+    padding:0;
+    margin-top:15px;
+    text-align:left;
+}
+
+li{
+    padding:8px 0;
+    border-bottom:1px solid #eee0d3;
+    font-size:14px;
+    color:#3e2c23;
+}
+
+li:last-child{
+    border-bottom:none;
+}
+
+/* Heatmap */
+
+.heatmap{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:6px;
+    margin-top:20px;
+}
+
+.cell{
+    height:35px;
+    border-radius:4px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Strategic Decision & Compatibility Insights</h1>
+
+<div class="dashboard">
+
+<!-- Compatibility -->
+<div class="card compatibility">
+<h3>Compatibility Score</h3>
+<h2 style="color:#8B5E3C">{{ compatibility_percentage }}%</h2>
+<p>{{ recommendation }}</p>
+<canvas id="scoreChart"></canvas>
+</div>
+
+<!-- Risk Heatmap -->
+<div class="card risk">
+<h3>Risk Prediction Heatmap</h3>
+<p>Failure Probability: {{ risk_probability }}%</p>
+<div class="heatmap" id="heatmap"></div>
+</div>
+
+<!-- Dimension Radar -->
+<div class="card dimension">
+<h3>Dimension Analysis</h3>
+<canvas id="dimensionChart"></canvas>
+</div>
+
+<!-- Suggestions -->
+<div class="card suggestions">
+<h3>Suggestions</h3>
+<ul>
+{% for s in suggestions %}
+<li>{{ s }}</li>
+{% empty %}
+<li>No suggestions required</li>
+{% endfor %}
+</ul>
+</div>
+
+<!-- High Gap -->
+<div class="card gaps">
+<h3>High Gap Categories</h3>
+<ul>
+{% for g in high_gaps %}
+<li>{{ g.category }}</li>
+{% empty %}
+<li>No major gaps detected</li>
+{% endfor %}
+</ul>
+</div>
+
+<!-- Compatibility Result -->
+<div class="card distribution">
+<h3>Overall Compatibility Result</h3>
+<canvas id="distributionChart"></canvas>
+</div>
+
+<!-- Question Chart -->
+<div class="card question">
+<h3>Question-wise Compatibility</h3>
+<canvas id="questionChart"></canvas>
+</div>
+
+</div>
+</div>
+
+<script>
+
+// Question values
+const values = {{ chart_values|safe }};
+
+const labels=[
+'Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8','Q9','Q10',
+'Q11','Q12','Q13','Q14','Q15','Q16','Q17','Q18','Q19','Q20'
+];
+
+// Colors
+
+var colors=values.map(v=>{
+if(v>=4) return "#8B5E3C";
+if(v==3) return "#d2a679";
+return "#b85c38";
+});
+
+// Question Chart
+
+new Chart(document.getElementById("questionChart"),{
+type:'bar',
+data:{
+labels:labels,
+datasets:[{
+label:'Compatibility Score',
+data:values,
+backgroundColor:colors
+}]
+},
+options:{
+scales:{
+y:{
+beginAtZero:true,
+max:5
+}
+}
+}
+});
+
+// Compatibility Score Chart
+
+var score={{ compatibility_percentage }};
+
+new Chart(document.getElementById("scoreChart"),{
+type:'doughnut',
+data:{
+labels:['Compatible','Remaining'],
+datasets:[{
+data:[score,100-score],
+backgroundColor:['#8B5E3C','#eee0d3']
+}]
+},
+options:{
+plugins:{
+legend:{position:'bottom'}
+}
+}
+});
+
+
+// Radar Chart
+
+const dimensionData = [
+{{ dimension_scores.communication }},
+{{ dimension_scores.finance }},
+{{ dimension_scores.decision }},
+{{ dimension_scores.responsibility }},
+{{ dimension_scores.growth }}
+];
+
+new Chart(document.getElementById("dimensionChart"),{
+type:'radar',
+data:{
+labels:[
+'Communication',
+'Finance',
+'Decision Making',
+'Responsibility',
+'Growth'
+],
+datasets:[{
+label:'Dimension Score',
+data:dimensionData,
+backgroundColor:'rgba(139,94,60,0.3)',
+borderColor:'#8B5E3C',
+borderWidth:2,
+pointBackgroundColor:'#8B5E3C'
+}]
+},
+options:{
+scales:{
+r:{
+beginAtZero:true,
+max:100,
+ticks:{
+stepSize:20
+}
+}
+}
+}
+});
+
+
+// Compatibility Result Chart
+
+var color="";
+var label="";
+
+if(score>=70){
+color="#8B5E3C";
+label="High Compatibility";
+}
+else if(score>=40){
+color="#d2a679";
+label="Medium Compatibility";
+}
+else{
+color="#b85c38";
+label="Low Compatibility";
+}
+
+new Chart(document.getElementById("distributionChart"),{
+type:'doughnut',
+data:{
+labels:[label,'Remaining'],
+datasets:[{
+data:[score,100-score],
+backgroundColor:[color,'#eee0d3']
+}]
+},
+options:{
+cutout:'70%',
+plugins:{
+legend:{position:'bottom'}
+}
+}
+});
+
+
+// Heatmap
+
+var container=document.getElementById("heatmap");
+
+values.forEach(v=>{
+let cell=document.createElement("div");
+cell.classList.add("cell");
+
+if(v>=4){
+cell.style.background="#8B5E3C";
+}
+else if(v==3){
+cell.style.background="#d2a679";
+}
+else{
+cell.style.background="#b85c38";
+}
+
+container.appendChild(cell);
+});
+
+</script>
+
+</body>
+</html>
